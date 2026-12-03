@@ -11,7 +11,11 @@
   "keywords": [
     "common",
     "typescript",
-    "javascript"
+    "javascript",
+    "claude-code",
+    "claude-code-plugin",
+    "claude-skills",
+    "agent-skills"
   ],
   "author": "Richard Torcato",
   "repository": {
