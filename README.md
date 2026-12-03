@@ -38,6 +38,8 @@ A comprehensive set of common JavaScript and TypeScript utilities for Node.js pr
 npm install @rtorcato/js-common
 ```
 
+The package is ESM-only: load it with `import` (or a dynamic `import()` from CommonJS). `require('@rtorcato/js-common/date')` fails with `ERR_PACKAGE_PATH_NOT_EXPORTED`. Requires Node.js ≥ 24.
+
 Three modules need an optional peer you install yourself:
 
 | Module | Peer |

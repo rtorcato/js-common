@@ -26,6 +26,8 @@ js-common is runtime-agnostic JavaScript plus Node.js helpers. Wrappers around b
 
 <InstallTabs pkg="@rtorcato/js-common" />
 
+**ESM-only:** this package ships ES modules only, so load it with `import` (or a dynamic `import()` from CommonJS). `require('@rtorcato/js-common/date')` fails with `ERR_PACKAGE_PATH_NOT_EXPORTED`.
+
 **Requirements:** Node.js ≥ 24. TypeScript ≥ 5.0 is optional but recommended — every public API ships with strict types and JSDoc.
 
 ### Use globally (CLI)
