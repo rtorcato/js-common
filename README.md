@@ -24,6 +24,8 @@ A comprehensive set of common JavaScript and TypeScript utilities for Node.js pr
 
 📘 **Documentation:** <https://docs.torcato.dev/js-common/>
 
+🤖 **Using an AI coding agent?** Install the js-common skill with `/plugin marketplace add rtorcato/js-common` then `/plugin install js-common@js-common` (Claude Code), or `npx skills add https://github.com/rtorcato/js-common --skill js-common`. Details in [Use with AI](#use-with-ai).
+
 ## Features
 
 - **Tree-shakeable** — import only what you need via subpath exports
