@@ -1,6 +1,14 @@
 import type * as Preset from '@docusaurus/preset-classic'
+import { readFileSync } from 'node:fs'
 import type { Config } from '@docusaurus/types'
-import { footerCopyright, GITHUB_PROFILE, projectFamilyItems } from '@rtorcato/shared-docs'
+import {
+	footerAbout,
+	footerCopyright,
+	GITHUB_PROFILE,
+	projectFamilyItems,
+	versionChip,
+} from '@rtorcato/shared-docs'
+import { fetchMonthlyDownloads } from '@rtorcato/shared-docs/npm'
 import { themes as prismThemes } from 'prism-react-renderer'
 
 // The @rtorcato open-source family, from the single source of truth in
@@ -9,16 +17,31 @@ import { themes as prismThemes } from 'prism-react-renderer'
 // sibling site cross-links to the rest.
 const PROJECT_FAMILY = projectFamilyItems()
 
-const config: Config = {
+// The published package's version, for the navbar chip and the intro's meta pills.
+const { version: PACKAGE_VERSION } = JSON.parse(
+	readFileSync(new URL('../../package.json', import.meta.url), 'utf8')
+) as { version: string }
+
+// The html-valued helpers (version chip, footer about) bypass Docusaurus's link
+// rewriting, so they need the base URL spelled out.
+const BASE_URL = '/js-common/'
+
+const config = async (): Promise<Config> => ({
 	title: 'js-common',
 	tagline: 'Tree-shakeable TypeScript utilities — tiny bundles, full type safety, CLI included.',
 	favicon: 'img/favicon.svg',
 
 	url: 'https://docs.torcato.dev',
-	baseUrl: '/js-common/',
+	baseUrl: BASE_URL,
 
 	organizationName: 'rtorcato',
 	projectName: 'js-common',
+
+	// Build-time npm figure for the intro's downloads pill; null (pill hidden) on any failure.
+	customFields: {
+		version: PACKAGE_VERSION,
+		downloads: await fetchMonthlyDownloads('@rtorcato/js-common'),
+	},
 
 	onBrokenLinks: 'warn',
 
@@ -67,6 +90,7 @@ const config: Config = {
 					sidebarPath: './sidebars.ts',
 					// Moved from '/' to '/docs' so the marketing landing (src/pages/index.tsx) owns '/'.
 					routeBasePath: '/docs',
+					showLastUpdateTime: true,
 					editUrl: 'https://github.com/rtorcato/js-common/edit/main/apps/docs/',
 				},
 				blog: false,
@@ -153,6 +177,11 @@ const config: Config = {
 					items: [{ label: 'All on GitHub →', href: GITHUB_PROFILE }, ...PROJECT_FAMILY],
 				},
 				{
+					type: 'html',
+					position: 'right',
+					value: versionChip(PACKAGE_VERSION, `${BASE_URL}docs/changelog`),
+				},
+				{
 					href: 'https://github.com/rtorcato/js-common',
 					label: 'GitHub',
 					position: 'right',
@@ -168,6 +197,19 @@ const config: Config = {
 			style: 'dark',
 			links: [
 				{
+					className: 'jt-footer-about',
+					items: [
+						{
+							html: footerAbout({
+								name: 'js-common',
+								description:
+									'Tree-shakeable TypeScript utilities — tiny bundles, full type safety, CLI included.',
+								logo: `${BASE_URL}img/logo-dark.svg`,
+							}),
+						},
+					],
+				},
+				{
 					title: 'Documentation',
 					items: [
 						{ label: 'Installation', to: '/docs#install' },
@@ -182,22 +224,17 @@ const config: Config = {
 						{ label: 'GitHub', href: 'https://github.com/rtorcato/js-common' },
 						{ label: 'npm', href: 'https://www.npmjs.com/package/@rtorcato/js-common' },
 						{ label: 'Migrating', to: '/docs/guides/migration' },
-					],
-				},
-				{
-					title: 'Projects',
-					items: PROJECT_FAMILY,
-				},
-				{
-					title: 'Community',
-					items: [
 						{ label: 'Issues', href: 'https://github.com/rtorcato/js-common/issues' },
 						{
 							label: 'License (MIT)',
 							href: 'https://github.com/rtorcato/js-common/blob/main/LICENSE',
 						},
-						{ label: '@rtorcato', href: GITHUB_PROFILE },
 					],
+				},
+				{
+					title: 'Projects',
+					className: 'jt-footer-projects',
+					items: PROJECT_FAMILY,
 				},
 			],
 			copyright: footerCopyright(),
@@ -208,6 +245,6 @@ const config: Config = {
 			additionalLanguages: ['bash', 'json', 'typescript'],
 		},
 	} satisfies Preset.ThemeConfig,
-}
+})
 
 export default config

@@ -5,22 +5,36 @@ sidebar_position: 0
 ---
 
 import InstallTabs from '@site/src/components/InstallTabs'
+import SitePills from '@site/src/components/SitePills'
+import FeatureGrid, { FeatureCard } from '@rtorcato/shared-docs/components/FeatureGrid'
+import NextSteps from '@rtorcato/shared-docs/components/NextSteps'
 
 # js-common
 
-[![npm version](https://img.shields.io/npm/v/@rtorcato/js-common.svg)](https://www.npmjs.com/package/@rtorcato/js-common)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-
 A focused set of TypeScript utilities for the everyday JavaScript/Node.js work almost every project repeats — date math, string formatting, array/object helpers, validation, UUIDs, retries, sleeps, currency, and so on. Each module ships as a separate subpath so your bundler only includes what you actually import.
+
+<SitePills />
+
+<SitePills />
 
 :::info Browser APIs live in browser-common
 js-common is runtime-agnostic JavaScript plus Node.js helpers. Wrappers around browser Web APIs, such as clipboard, storage, observers, geolocation, the DOM and user-agent detection, live in [`@rtorcato/browser-common`](https://docs.torcato.dev/browser-common/). The two packages don't overlap: a helper belongs to exactly one of them.
 :::
 
-- **Ultra-lightweight** — individual modules ~50–200 B.
-- **Tree-shakeable** — named subpath exports; there is no package root export.
-- **TypeScript-first** — strict types, generics preserved, JSDoc-rich in your IDE.
-- **CLI included** — `js-common --help` for terminal use, once its optional peers are installed.
+<FeatureGrid>
+  <FeatureCard icon="package" title="Ultra-lightweight">
+    Individual modules are ~50–200 B.
+  </FeatureCard>
+  <FeatureCard icon="layers" title="Tree-shakeable">
+    Named subpath exports; there is no package root export.
+  </FeatureCard>
+  <FeatureCard icon="code" title="TypeScript-first">
+    Strict types, generics preserved, JSDoc-rich in your IDE.
+  </FeatureCard>
+  <FeatureCard icon="terminal" title="CLI included">
+    `js-common --help` for terminal use, once its optional peers are installed.
+  </FeatureCard>
+</FeatureGrid>
 
 ## Install
 
@@ -49,7 +63,7 @@ npm install uuid short-uuid
 
 Import named functions from a subpath export to keep your bundle tiny:
 
-```ts
+```ts title="quick-start.ts"
 import { today, daysBetween } from '@rtorcato/js-common/date'
 import { sum, average } from '@rtorcato/js-common/numbers'
 import { capitalize } from '@rtorcato/js-common/strings'
@@ -106,12 +120,16 @@ See the [full module overview](./modules/overview.md) for the complete list.
 
 ## Next steps
 
-- [**Recipes**](./recipes/index.md) — task-oriented walkthroughs that combine several modules.
-- [**Tree-shaking & imports**](./guides/tree-shaking.md) — how the subpath exports work and how to verify.
-- [**CLI**](./guides/cli.md) — run utilities from your terminal.
-- [**Module overview**](./modules/overview.md) — every subpath with examples.
-- [**API reference**](./api) — auto-generated from the source.
-- [**Migrating**](./guides/migration.md) — every breaking change, newest first.
+<NextSteps
+  items={[
+    { to: '/docs/recipes', title: 'Recipes', description: 'Task-oriented walkthroughs that combine several modules.', icon: 'book' },
+    { to: '/docs/guides/tree-shaking', title: 'Tree-shaking & imports', description: 'How the subpath exports work and how to verify.', icon: 'layers' },
+    { to: '/docs/guides/cli', title: 'CLI', description: 'Run utilities from your terminal.', icon: 'terminal' },
+    { to: '/docs/modules/overview', title: 'Module overview', description: 'Every subpath with examples.', icon: 'package' },
+    { to: '/docs/api', title: 'API reference', description: 'Auto-generated from the source.', icon: 'code' },
+    { to: '/docs/guides/migration', title: 'Migrating', description: 'Every breaking change, newest first.', icon: 'file' },
+  ]}
+/>
 
 ## Project
 
