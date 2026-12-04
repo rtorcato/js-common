@@ -10,6 +10,7 @@
 
 /* ---------- Shared base (fonts + --jt-* + --ifm surface tokens) ---------- */
 @import "./_jt-tokens.css";
+@import "./theme.css";
 
 /* ---------- Light (default) ---------- */
 :root {
@@ -20,6 +21,8 @@
 	--ifm-color-primary-light: #aa7b00;
 	--ifm-color-primary-lighter: #b28100;
 	--ifm-color-primary-lightest: #c99200;
+	--jt-accent: #8a6300;
+	--jt-on-accent: #0a0e16;
 
 	--ifm-font-family-base: "Geist", system-ui, -apple-system, sans-serif;
 	--ifm-font-family-monospace: "Geist Mono", ui-monospace, SFMono-Regular, monospace;
@@ -65,6 +68,8 @@
 	--ifm-color-primary-light: #f6c44f;
 	--ifm-color-primary-lighter: #f7c95f;
 	--ifm-color-primary-lightest: #f9d68a;
+	--jt-accent: #f4ba2f;
+	--jt-on-accent: #0a0e16;
 
 	--ifm-background-color: #0a0e16;
 	--ifm-background-surface-color: #111824;
