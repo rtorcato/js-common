@@ -32,6 +32,10 @@ import {
   addDays,
   subDays,
   addMonths,
+  addDaysUtc,
+  addMonthsUtc,
+  startOfMonthUtc,
+  endOfMonthUtc,
   getDayOfWeek,
   startOfDay,
   endOfDay,
@@ -61,6 +65,20 @@ subDays('2026-01-10', 5)                // Date — Jan 5
 addMonths('2026-01-15', 2)              // Date — Mar 15
 addMonths('2026-01-31', 1)              // Date — Feb 28 (clamps to month end)
 ```
+
+## UTC-safe `YYYY-MM-DD` math
+
+`addDays` and `addMonths` work in local time and return a `Date`, while `formatDate` prints UTC, so `formatDate(addMonths('2026-12-10', -1))` can come out a day early east of UTC. The `*Utc` helpers take and return `YYYY-MM-DD` strings and do all arithmetic in UTC, so the result is the same in every timezone.
+
+```ts
+addDaysUtc('2026-12-31', 1)             // "2027-01-01"
+addMonthsUtc('2026-01-31', 1)           // "2026-02-28" (clamps to month end)
+addMonthsUtc('2026-12-10', -1)          // "2026-11-10"
+startOfMonthUtc('2026-12-10')           // "2026-12-01"
+endOfMonthUtc('2026-02-10')             // "2026-02-28"
+```
+
+Each throws a `RangeError` if the input is not a real `YYYY-MM-DD` calendar date.
 
 ## Differences
 

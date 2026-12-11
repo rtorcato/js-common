@@ -1,11 +1,14 @@
 import { describe, expect, it } from 'vitest'
 import {
 	addDays,
+	addDaysUtc,
 	addMonths,
+	addMonthsUtc,
 	daysBetween,
 	diffInHours,
 	diffInMinutes,
 	endOfDay,
+	endOfMonthUtc,
 	formatDate,
 	formatRelative,
 	getDayOfWeek,
@@ -16,6 +19,7 @@ import {
 	isWeekend,
 	parseDate,
 	startOfDay,
+	startOfMonthUtc,
 	subDays,
 	today,
 } from './index'
@@ -151,4 +155,52 @@ describe('date module', () => {
 		expect(formatRelative('2026-06-15', now)).toBe('in 3 days')
 		expect(formatRelative('2026-06-07', now)).toBe('5 days ago')
 	})
+})
+
+describe('UTC ISO-string helpers', () => {
+	it('addDaysUtc crosses month and year boundaries', () => {
+		expect(addDaysUtc('2026-12-31', 1)).toBe('2027-01-01')
+		expect(addDaysUtc('2026-03-01', -1)).toBe('2026-02-28')
+		expect(addDaysUtc('2024-03-01', -1)).toBe('2024-02-29')
+		expect(addDaysUtc('2026-12-10', 0)).toBe('2026-12-10')
+		expect(addDaysUtc('2026-01-01', 365)).toBe('2027-01-01')
+	})
+
+	it('addMonthsUtc clamps the day to the target month', () => {
+		expect(addMonthsUtc('2026-01-31', 1)).toBe('2026-02-28')
+		expect(addMonthsUtc('2024-01-31', 1)).toBe('2024-02-29')
+		expect(addMonthsUtc('2026-03-31', -1)).toBe('2026-02-28')
+		expect(addMonthsUtc('2026-05-31', 1)).toBe('2026-06-30')
+	})
+
+	it('addMonthsUtc handles negative, zero and multi-year offsets', () => {
+		expect(addMonthsUtc('2026-12-10', -1)).toBe('2026-11-10')
+		expect(addMonthsUtc('2026-01-15', -1)).toBe('2025-12-15')
+		expect(addMonthsUtc('2026-12-10', 0)).toBe('2026-12-10')
+		expect(addMonthsUtc('2026-11-30', 15)).toBe('2028-02-29')
+	})
+
+	it('startOfMonthUtc and endOfMonthUtc return month bounds', () => {
+		expect(startOfMonthUtc('2026-12-10')).toBe('2026-12-01')
+		expect(startOfMonthUtc('2026-12-01')).toBe('2026-12-01')
+		expect(endOfMonthUtc('2026-12-10')).toBe('2026-12-31')
+		expect(endOfMonthUtc('2026-02-10')).toBe('2026-02-28')
+		expect(endOfMonthUtc('2024-02-10')).toBe('2024-02-29')
+		expect(endOfMonthUtc('2026-04-30')).toBe('2026-04-30')
+	})
+
+	it('chains the issue repro without drifting a day', () => {
+		expect(addMonthsUtc('2026-12-10', -1)).toBe('2026-11-10')
+		expect(addDaysUtc(startOfMonthUtc('2026-12-10'), -1)).toBe('2026-11-30')
+	})
+
+	it.each(['2026-02-30', '2026-13-01', '2026-1-01', '2026-01-01T00:00:00Z', '', 'nope'])(
+		'throws a RangeError on %j',
+		(bad) => {
+			expect(() => addDaysUtc(bad, 1)).toThrow(RangeError)
+			expect(() => addMonthsUtc(bad, 1)).toThrow(RangeError)
+			expect(() => startOfMonthUtc(bad)).toThrow(RangeError)
+			expect(() => endOfMonthUtc(bad)).toThrow(RangeError)
+		}
+	)
 })
