@@ -1,5 +1,11 @@
 # @rtorcato/js-common
 
+## 6.3.0
+
+### Minor Changes
+
+- ddb338b: Add timezone-safe `YYYY-MM-DD` string helpers to `date`: `addDaysUtc`, `addMonthsUtc` (clamps to the month's last day), `startOfMonthUtc` and `endOfMonthUtc`. They take and return ISO date strings and do their arithmetic in UTC, so chaining them with `formatDate` no longer drifts a day east of UTC.
+
 ## 6.2.1
 
 ### Patch Changes
