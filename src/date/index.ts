@@ -194,3 +194,94 @@ export function formatRelative(date: string | Date, now: Date = new Date()): str
 	if (days === -1) return 'yesterday'
 	return days > 0 ? `in ${days} days` : `${-days} days ago`
 }
+
+const ISO_DAY = /^(\d{4})-(\d{2})-(\d{2})$/
+
+/** Parses a `YYYY-MM-DD` string to UTC midnight, throwing on a malformed or impossible date. */
+function parseIsoDay(value: string): Date {
+	const match = ISO_DAY.exec(value)
+	if (match) {
+		const [, y, m, d] = match
+		const date = new Date(Date.UTC(Number(y), Number(m) - 1, Number(d)))
+		if (formatDate(date) === value) return date
+	}
+	throw new RangeError(`Invalid ISO date (expected YYYY-MM-DD): ${value}`)
+}
+
+/**
+ * Adds days to a `YYYY-MM-DD` string and returns a `YYYY-MM-DD` string.
+ *
+ * Unlike {@link addDays}, the arithmetic runs in UTC and no `Date` crosses the API, so the
+ * result does not depend on the machine's timezone and chains safely with {@link formatDate}.
+ *
+ * @throws RangeError if the input is not a real `YYYY-MM-DD` calendar date.
+ *
+ * @example
+ * ```typescript
+ * addDaysUtc('2026-12-31', 1) // '2027-01-01'
+ * addDaysUtc('2026-03-01', -1) // '2026-02-28'
+ * ```
+ */
+export function addDaysUtc(date: string, days: number): string {
+	const d = parseIsoDay(date)
+	d.setUTCDate(d.getUTCDate() + days)
+	return formatDate(d)
+}
+
+/**
+ * Adds months to a `YYYY-MM-DD` string and returns a `YYYY-MM-DD` string, in UTC.
+ *
+ * When the source day does not exist in the target month, the result clamps to that month's
+ * last day instead of rolling into the next month. Negative `months` go back in time.
+ *
+ * @throws RangeError if the input is not a real `YYYY-MM-DD` calendar date.
+ *
+ * @example
+ * ```typescript
+ * addMonthsUtc('2026-01-31', 1) // '2026-02-28'
+ * addMonthsUtc('2024-01-31', 1) // '2024-02-29'
+ * addMonthsUtc('2026-12-10', -1) // '2026-11-10'
+ * ```
+ */
+export function addMonthsUtc(date: string, months: number): string {
+	const d = parseIsoDay(date)
+	const day = d.getUTCDate()
+	d.setUTCDate(1)
+	d.setUTCMonth(d.getUTCMonth() + months)
+	// Day 0 of the following month is the last day of the target month.
+	const lastDay = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0)).getUTCDate()
+	d.setUTCDate(Math.min(day, lastDay))
+	return formatDate(d)
+}
+
+/**
+ * Returns the first day of the month of a `YYYY-MM-DD` string, as `YYYY-MM-DD`.
+ *
+ * @throws RangeError if the input is not a real `YYYY-MM-DD` calendar date.
+ *
+ * @example
+ * ```typescript
+ * startOfMonthUtc('2026-12-10') // '2026-12-01'
+ * ```
+ */
+export function startOfMonthUtc(date: string): string {
+	const d = parseIsoDay(date)
+	d.setUTCDate(1)
+	return formatDate(d)
+}
+
+/**
+ * Returns the last day of the month of a `YYYY-MM-DD` string, as `YYYY-MM-DD`.
+ *
+ * @throws RangeError if the input is not a real `YYYY-MM-DD` calendar date.
+ *
+ * @example
+ * ```typescript
+ * endOfMonthUtc('2026-02-10') // '2026-02-28'
+ * endOfMonthUtc('2024-02-10') // '2024-02-29'
+ * ```
+ */
+export function endOfMonthUtc(date: string): string {
+	const d = parseIsoDay(date)
+	return formatDate(new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0)))
+}

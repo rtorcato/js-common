@@ -12,7 +12,7 @@ const OVERRIDES = {
 	'./mime-types': '11 kB',
 	'./currency': '1450 B',
 	'./strings': '950 B',
-	'./date': '800 B',
+	'./date': '1000 B',
 	'./fetch': '800 B',
 	'./promises': '700 B',
 	'./numbers': '800 B',
